@@ -18,7 +18,7 @@ const ev = async (expression) => { const r = await send("Runtime.evaluate", { ex
 await send("Page.navigate", { url: URL_ }, sessionId);
 for (let i = 0; i < 80; i++) { await sleep(200); try { if (await ev("document.readyState==='complete' && !!window.__AIB_APP__")) break; } catch (e) {} }
 ck("online: page loaded from GitHub Pages", await ev("!!window.__AIB_APP__ && document.querySelectorAll('.topic').length===9"));
-const swState = await ev("(async()=>{ if(!('serviceWorker' in navigator)) return 'no-sw'; const reg=await Promise.race([navigator.serviceWorker.ready,new Promise(r=>setTimeout(()=>r(null),12000))]); if(!reg) return 'timeout'; return (reg.active&&reg.active.state)||'installing'; })()");
+const swState = await ev("(async()=>{ if(!('serviceWorker' in navigator)) return 'no-sw'; const reg=await Promise.race([navigator.serviceWorker.ready,new Promise(r=>setTimeout(()=>r(null),12000))]); if(!reg) return 'timeout'; for(let i=0;i<40;i++){ if(reg.active && reg.active.state==='activated') return 'activated'; await new Promise(r=>setTimeout(r,250)); } return (reg.active&&reg.active.state)||'installing'; })()");
 ck("service worker active", swState === "activated", swState);
 const caches1 = await ev("caches.keys()");
 ck("cache created", Array.isArray(caches1) && caches1.some(k=>k.includes('aib-review')), caches1);
