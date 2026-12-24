@@ -1,0 +1,272 @@
+{
+  "id": 3,
+  "title": "聚类与 K 近邻",
+  "subtitle": "没有标签也能分群：K-Means、DBSCAN、层次聚类与 kNN",
+  "icon": "cluster",
+  "slides": "pp. 18–27",
+  "keypoints": [
+    {"h": "聚类是无监督学习", "d": "没有标签，把相似的样本自动分到一组。常见方法：原型聚类（K-Means）、密度聚类（DBSCAN）、层次聚类（AGNES 自底向上，DIANA 自顶向下）。"},
+    {"h": "K-Means 的两个问题", "d": "① K 怎么选；② 初始簇中心怎么选。它是原型聚类：每个簇有一个中心，迭代“把样本分到最近的簇中心 → 重新计算簇中心”。"},
+    {"h": "DBSCAN", "d": "密度聚类：不需要预先指定簇的个数，最终的簇数不确定。步骤：标出核心点/边界点/噪声点 → 删噪声 → 距离在 Eps 内的核心点连边 → 连通的核心点成簇 → 边界点归入相连核心点的簇。"},
+    {"h": "DBSCAN 的优势场景", "d": "能发现任意形状的簇，并能识别噪声点；对簇数不需要事先给定。Eps 和 MinPts 是两个关键参数。"},
+    {"h": "K 近邻 kNN", "d": "懒惰学习的代表：分类时找距离新样本最近的 k 个训练样本，用投票法（分类）或平均法（回归）。关键在 k 值选取与距离计算。"}
+  ],
+  "questions": [
+    {
+      "type": "single",
+      "stem": "下列哪一项属于无监督学习任务？",
+      "options": ["垃圾邮件分类", "房价预测", "对客户进行聚类分群", "手写数字识别"],
+      "answer": 2,
+      "explain": "聚类没有真实标签，属于无监督学习。分类（垃圾邮件、手写数字）和回归（房价）都需要标签。",
+      "difficulty": 1,
+      "tags": ["聚类", "无监督"]
+    },
+    {
+      "type": "single",
+      "stem": "关于 K-Means 算法，下列说法错误的是？",
+      "options": ["需要事先给定簇的个数 K", "需要选择初始簇中心", "可以在无标签数据上使用", "一定能找到全局最优的聚类结果"],
+      "answer": 3,
+      "explain": "K-Means 的结果受初始簇中心影响，可能陷入局部最优，不能保证全局最优；这也是课件强调“初始簇中心如何选择”的原因。",
+      "difficulty": 2,
+      "tags": ["K-Means"]
+    },
+    {
+      "type": "single",
+      "stem": "课件指出 K-Means 算法的两个关键问题是？",
+      "options": ["K 如何选择；初始化簇中心如何选择", "激活函数如何选；学习率如何选", "batch 多大；迭代多少次", "用哪种距离；是否标准化"],
+      "answer": 0,
+      "explain": "第 19 页：K-Means 的两个问题——K 如何选择？初始化簇中心如何选择？",
+      "difficulty": 1,
+      "tags": ["K-Means"]
+    },
+    {
+      "type": "single",
+      "stem": "K-Means 属于哪一类聚类方法？",
+      "options": ["密度聚类", "原型聚类", "层次聚类", "谱聚类"],
+      "answer": 1,
+      "explain": "原型聚类（prototype-based clustering）：原型即簇中心，有簇中心的聚类方法，代表是 K-Means。",
+      "difficulty": 1,
+      "tags": ["K-Means", "聚类方法"]
+    },
+    {
+      "type": "single",
+      "stem": "下列哪项是 DBSCAN 的基本特点？",
+      "options": ["必须预先指定簇的个数", "不需要预先指定簇的个数，最终簇的个数不确定", "只能发现球形的簇", "每个簇都必须有一个中心点"],
+      "answer": 1,
+      "explain": "DBSCAN 是密度聚类：聚类时不需要预先指定簇的个数，最终的簇的个数不确定。它能发现任意形状的簇，不需要有簇中心。",
+      "difficulty": 1,
+      "tags": ["DBSCAN"]
+    },
+    {
+      "type": "single",
+      "stem": "DBSCAN 的算法流程中，第一步是？",
+      "options": ["随机选 K 个簇中心", "把所有点标记为核心点、边界点或噪声点", "计算每个簇的均值", "自底向上合并最近的两个簇"],
+      "answer": 1,
+      "explain": "课件步骤：1. 将所有点标记为核心点、边界点或噪声点；2. 删除噪声点；3. 为距离在 Eps 之内的所有核心点之间赋予一条边；4. 每组连通的核心点形成一个簇；5. 将边界点指派到与之关联的核心点的簇中。",
+      "difficulty": 1,
+      "tags": ["DBSCAN", "流程"]
+    },
+    {
+      "type": "single",
+      "stem": "DBSCAN 流程中，距离在 Eps 之内的什么点之间会被赋予一条边？",
+      "options": ["所有点", "所有边界点", "所有核心点", "噪声点与边界点"],
+      "answer": 2,
+      "explain": "第 23 页：为距离在 Eps 之内的所有核心点之间赋予一条边；每组连通的核心点形成一个簇。",
+      "difficulty": 2,
+      "tags": ["DBSCAN", "流程"]
+    },
+    {
+      "type": "single",
+      "stem": "DBSCAN 中，若某点的邻域内点的个数超过 MinPts，该点被称为？",
+      "options": ["噪声点", "边界点", "核心点", "簇中心"],
+      "answer": 2,
+      "explain": "课件第 22 页图示：邻域内点的个数超过 MinPts 的样本是核心点；邻域内点不超过 MinPts、但落在某个核心点邻域内的是边界点；不落在任何核心点邻域内的是噪声点。",
+      "difficulty": 1,
+      "tags": ["DBSCAN", "核心点"]
+    },
+    {
+      "type": "single",
+      "stem": "AGNES 和 DIANA 分别属于哪一类聚类方法？",
+      "options": ["原型聚类和密度聚类", "密度聚类和层次聚类", "层次聚类（自底向上）和层次聚类（自顶向下）", "密度聚类和原型聚类"],
+      "answer": 2,
+      "explain": "层次聚类形成多个抽象层次的聚类树：AGNES 自底向上，DIANA 自顶向下。",
+      "difficulty": 1,
+      "tags": ["层次聚类"]
+    },
+    {
+      "type": "single",
+      "stem": "关于 K 近邻（kNN）分类模型，下列说法正确的是？",
+      "options": ["它是有监督学习，属于懒惰学习的代表", "它是无监督学习，需要先聚类", "它必须显式训练出权重参数", "预测时只看最近的一个样本"],
+      "answer": 0,
+      "explain": "kNN 需要带标签的训练样本，是有监督学习；它没有显式的训练过程，预测时才找邻居，属于懒惰学习（lazy learning）。",
+      "difficulty": 2,
+      "tags": ["kNN"]
+    },
+    {
+      "type": "single",
+      "stem": "kNN 在分类和回归任务中分别如何由邻居得到输出？",
+      "options": ["分类用平均法，回归用投票法", "分类用投票法，回归用平均法", "两者都用投票法", "两者都用梯度下降"],
+      "answer": 1,
+      "explain": "课件：kNN 基本思路是“近朱者赤，近墨者黑”，分类用投票法，回归用平均法。",
+      "difficulty": 1,
+      "tags": ["kNN"]
+    },
+    {
+      "type": "single",
+      "stem": "按课件图示，kNN 中 k 取 5 时某新样本被判为绿类，k 取 7 时却被判为红类。这说明了？",
+      "options": ["kNN 无法用于分类", "k 值的选取会直接影响分类结果，是 kNN 的关键", "距离计算不重要", "k 必须取奇数"],
+      "answer": 1,
+      "explain": "课件图示：k = 5 与 k = 7 得到不同类别，底部强调“关键：k 值选取；距离计算”。",
+      "difficulty": 2,
+      "tags": ["kNN", "k值"]
+    },
+    {
+      "type": "single",
+      "stem": "kNN 的两个关键点是？",
+      "options": ["k 值选取；距离计算", "学习率；迭代次数", "激活函数；损失函数", "Eps；MinPts"],
+      "answer": 0,
+      "explain": "课件第 26 页明确写出：关键——k 值选取；距离计算。Eps 和 MinPts 是 DBSCAN 的参数。",
+      "difficulty": 1,
+      "tags": ["kNN"]
+    },
+    {
+      "type": "single",
+      "stem": "下列聚类方法与“是否需要预先指定簇数”的对应关系，正确的是？",
+      "options": ["K-Means 不需要预先指定 K；DBSCAN 需要", "DBSCAN 不需要预先指定簇数；K-Means 需要指定 K", "两者都需要预先指定", "两者都不需要预先指定"],
+      "answer": 1,
+      "explain": "K-Means 必须给定 K；DBSCAN 不需要预先指定簇的个数，最终簇的个数由数据密度决定。",
+      "difficulty": 1,
+      "tags": ["聚类方法", "对比"]
+    },
+    {
+      "type": "single",
+      "stem": "关于聚类，下列说法正确的是？",
+      "options": ["聚类是有监督学习，需要人工标注每个样本的类别", "聚类是无监督学习，把相似的样本分到一组", "聚类只能用于二维数据", "K-Means 的结果与初始簇中心无关"],
+      "answer": 1,
+      "explain": "聚类没有标签，属于无监督学习；K-Means 的结果与初始簇中心的选择有关。",
+      "difficulty": 1,
+      "tags": ["聚类"]
+    },
+    {
+      "type": "single",
+      "stem": "DBSCAN 相比 K-Means，最突出的优势是？",
+      "options": ["计算速度一定更快", "能发现任意形状的簇，并识别噪声点", "不需要任何参数", "保证得到全局最优解"],
+      "answer": 1,
+      "explain": "DBSCAN 基于密度，能发现任意形状的簇并识别噪声点，不需要预先指定簇数；但它仍需设定 Eps 与 MinPts。",
+      "difficulty": 2,
+      "tags": ["DBSCAN", "优势"]
+    },
+    {
+      "type": "judge",
+      "stem": "K-Means 聚类需要预先指定簇的个数 K。",
+      "answer": true,
+      "explain": "K-Means 的第一个关键问题就是“K 如何选择”，必须事先给定簇数。",
+      "difficulty": 1,
+      "tags": ["K-Means"]
+    },
+    {
+      "type": "judge",
+      "stem": "DBSCAN 聚类需要预先指定簇的个数。",
+      "answer": false,
+      "explain": "DBSCAN 不需要预先指定簇的个数，最终的簇的个数不确定。",
+      "difficulty": 1,
+      "tags": ["DBSCAN"]
+    },
+    {
+      "type": "judge",
+      "stem": "K-Means 属于原型聚类，DBSCAN 属于密度聚类，AGNES 和 DIANA 属于层次聚类。",
+      "answer": true,
+      "explain": "这是课件第 21 页的常见聚类方法分类。",
+      "difficulty": 1,
+      "tags": ["聚类方法"]
+    },
+    {
+      "type": "judge",
+      "stem": "kNN 属于懒惰学习，预测时才根据最近的 k 个样本做判断。",
+      "answer": true,
+      "explain": "kNN 没有显式的训练阶段，属于懒惰学习（lazy learning）的代表，预测时计算与训练样本的距离。",
+      "difficulty": 1,
+      "tags": ["kNN"]
+    },
+    {
+      "type": "judge",
+      "stem": "kNN 既可以用于分类，也可以用于回归。",
+      "answer": true,
+      "explain": "分类用投票法，回归用平均法。",
+      "difficulty": 1,
+      "tags": ["kNN"]
+    },
+    {
+      "type": "fill",
+      "stem": "K-Means 属于____聚类，DBSCAN 属于密度聚类。",
+      "answer": "原型",
+      "alts": ["原型聚类", "prototype", "prototype-based", "prototype-based clustering"],
+      "explain": "原型聚类（prototype-based clustering）：原型即簇中心，代表方法为 K-Means。",
+      "difficulty": 1,
+      "tags": ["聚类方法"]
+    },
+    {
+      "type": "fill",
+      "stem": "层次聚类中，自底向上的方法是 AGNES，自顶向下的方法是____。",
+      "answer": "DIANA",
+      "alts": ["diana", "Diana", "DIANA算法"],
+      "explain": "AGNES 自底向上，DIANA 自顶向下。",
+      "difficulty": 1,
+      "tags": ["层次聚类"]
+    },
+    {
+      "type": "fill",
+      "stem": "DBSCAN 中，距离在____之内的所有核心点之间会被赋予一条边。",
+      "answer": "Eps",
+      "alts": ["eps", "ε", "epsilon", "Eps半径", "半径Eps"],
+      "explain": "Eps 是邻域半径：距离在 Eps 之内的核心点连边，连通的核心点形成一个簇。",
+      "difficulty": 1,
+      "tags": ["DBSCAN"]
+    },
+    {
+      "type": "fill",
+      "stem": "kNN 分类时用____法决定类别。",
+      "answer": "投票",
+      "alts": ["投票法", "多数投票", "多数表决", "vote", "voting"],
+      "explain": "kNN 分类用投票法（多数表决），回归用平均法。",
+      "difficulty": 1,
+      "tags": ["kNN"]
+    },
+    {
+      "type": "fill",
+      "stem": "kNN 预测时通常以最近的 k 个训练样本为准；它没有显式的训练阶段，因此被称为____学习。",
+      "answer": "懒惰",
+      "alts": ["懒惰学习", "lazy", "lazy learning", "lazylearning"],
+      "explain": "懒惰学习（lazy learning）的代表：把计算推迟到预测阶段。",
+      "difficulty": 1,
+      "tags": ["kNN"]
+    },
+    {
+      "type": "short",
+      "stem": "简述 DBSCAN 的算法流程（五个步骤），并说明它属于哪一类聚类、有什么优势。",
+      "reference": "DBSCAN 属于密度聚类。流程：\n① 将所有点标记为核心点、边界点或噪声点；\n② 删除噪声点；\n③ 为距离在 Eps 之内的所有核心点之间赋予一条边；\n④ 每组连通的核心点形成一个簇；\n⑤ 将每个边界点指派到一个与之关联的核心点的簇中（在其半径范围之内）。\n特点与优势：不需要预先指定簇的个数，最终的簇数不确定；能发现任意形状的簇，并能识别噪声点。",
+      "points": ["密度聚类", "标记核心点/边界点/噪声点", "删除噪声点", "Eps 内的核心点连边", "连通的核心点成簇", "边界点归入关联核心点的簇", "无需预先指定簇数 / 任意形状 / 识别噪声"],
+      "difficulty": 2,
+      "tags": ["综合", "DBSCAN"]
+    },
+    {
+      "type": "short",
+      "stem": "比较 K-Means 与 DBSCAN 的异同，并说明 kNN 与它们在学习方式上的区别。",
+      "reference": "相同点：都可处理无标签数据（聚类），都需要设定参数、都要用某种距离/相似度度量。\n不同点：\n• K-Means 是原型聚类，需要预先指定 K，每个簇由簇中心代表，结果受初始簇中心影响；适合近似球形的簇。\n• DBSCAN 是密度聚类，不需要预先指定簇数，能发现任意形状的簇并识别噪声点，但需设定 Eps 和 MinPts。\n区别：kNN 是有监督学习（需要标签），属于懒惰学习，没有显式训练过程，预测时根据最近的 k 个样本投票（分类）或平均（回归）；而 K-Means、DBSCAN 是无监督聚类，不预测标签。",
+      "points": ["K-Means：原型聚类、需指定 K、有簇中心、受初始化影响", "DBSCAN：密度聚类、无需指定簇数、任意形状、能识别噪声、Eps/MinPts", "kNN：有监督、懒惰学习、用最近 k 个样本投票/平均"],
+      "difficulty": 2,
+      "tags": ["综合", "对比"]
+    }
+  ],
+  "flashcards": [
+    {"term": "原型聚类（prototype-based）", "def": "以簇中心（原型）代表簇，代表方法是 K-Means。K-Means 的两个问题：K 如何选、初始簇中心如何选。"},
+    {"term": "DBSCAN（密度聚类）", "def": "不需要预先指定簇数，最终簇数不确定。标核心/边界/噪声 → 删噪声 → Eps 内核心点连边 → 连通成簇 → 边界点归入关联核心点的簇。"},
+    {"term": "层次聚类", "def": "形成多个抽象层次的聚类树：AGNES 自底向上（先各自成簇再合并），DIANA 自顶向下（先整体再拆分）。"},
+    {"term": "K 近邻（kNN）", "def": "懒惰学习的代表，有监督。分类：最近 k 个邻居投票；回归：取平均。关键：k 值选取、距离计算。"}
+  ],
+  "pitfalls": [
+    "K-Means 需要指定 K，DBSCAN 不需要——这是两者对比的高频考点。",
+    "DBSCAN 连边的是“核心点与核心点”，边界点不参与连边，最后被指派到关联核心点的簇。",
+    "kNN 是有监督学习（要用标签），不是聚类；K-Means、DBSCAN 才是无监督聚类。"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "深度学习基础 · 互动复习",
+  "short_name": "深度学习复习",
+  "description": "AIB310003 深度学习基础复习课互动网页：9 个专题、题目练习、术语闪卡、错题本、公式速查与指标实验室。",
+  "lang": "zh-CN",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f3efe6",
+  "theme_color": "#171a21",
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

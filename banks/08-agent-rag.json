@@ -1,0 +1,228 @@
+{
+  "id": 8,
+  "title": "AI Agent 与 RAG",
+  "subtitle": "让大模型不止会聊天：记忆、规划、工具，以及检索增强生成",
+  "icon": "bot",
+  "slides": "pp. 102–107",
+  "keypoints": [
+    {"h": "从任务到 AI Agent", "d": "今天大多数人使用 AI 的方式是一次性的任务：人给任务，AI 给回答。课件展望的未来是 AI Agent 能围绕一个目标持续推进任务。"},
+    {"h": "大模型驱动的智能体", "d": "语言作为载体，承载思维、动作、感知、记忆……以 LLM 为核心（Agent = 大脑），周围连接工具（Tools）、记忆（Memory）、规划（Planning）与行动（Action）。"},
+    {"h": "记忆与规划", "d": "记忆分短期记忆（Short-term memory）与长期记忆（Long-term memory）；规划包括反思（Reflection）、自我批评（Self-critics）、思维链（Chain of thoughts）、子目标分解（Subgoal decomposition）。"},
+    {"h": "工具与行动", "d": "Agent 可以调用外部工具：日历 Calendar()、计算器 Calculator()、代码解释器 CodeInterpreter()、搜索 Search() 等，再由行动（Action）作用于环境。"},
+    {"h": "RAG = 检索 + 生成", "d": "RAG（Retrieval-Augmented Generation，检索增强生成）先检索相关文档，再把检索到的片段与用户问题一起组成提示词，交给 LLM 生成回答。它让模型能利用外部知识，而不只依赖参数里记住的内容。"},
+    {"h": "RAG 的两步", "d": "① 知识库的构建：领域文档 → 分割 → 表征学习模型 → 文本表征（向量）；② 知识库的使用：把问题也做表征，基于相似度检索出相关片段，连同问题组成提示词交给 LLM。"}
+  ],
+  "questions": [
+    {
+      "type": "single",
+      "stem": "课件中，大模型驱动的智能体（Agent）通常以什么作为核心？",
+      "options": ["大规模语言模型（LLM），语言作为载体承载思维、动作、感知、记忆等", "只依靠一个数据库", "一个分类器", "一个卷积神经网络"],
+      "answer": 0,
+      "explain": "第 104 页：大模型驱动的智能体——语言作为载体：思维、动作、感知、记忆…；以 LLM 为核心，连接 Memory、Planning、Tools、Action。",
+      "difficulty": 1,
+      "tags": ["Agent"]
+    },
+    {
+      "type": "single",
+      "stem": "在课件的大模型 Agent 架构图中，下列哪一项不属于 Agent 的组成部分？",
+      "options": ["记忆（Memory）", "规划（Planning）", "工具（Tools）", "卷积核（Convolution kernel）"],
+      "answer": 3,
+      "explain": "第 104 页图：Agent 连接 Memory（短期/长期）、Planning（反思、自我批评、思维链、子目标分解）、Tools（日历、计算器、代码解释器、搜索…）与 Action。",
+      "difficulty": 1,
+      "tags": ["Agent", "架构"]
+    },
+    {
+      "type": "single",
+      "stem": "Agent 的规划（Planning）组件中，下列哪一项不是课件列出的？",
+      "options": ["反思（Reflection）", "自我批评（Self-critics）", "思维链（Chain of thoughts）", "梯度裁剪（Gradient clipping）"],
+      "answer": 3,
+      "explain": "第 104 页：Planning 包括 Reflection、Self-critics、Chain of thoughts、Subgoal decomposition。",
+      "difficulty": 2,
+      "tags": ["Agent", "规划"]
+    },
+    {
+      "type": "single",
+      "stem": "Agent 架构图中的 Memory（记忆）通常分为？",
+      "options": ["短期记忆与长期记忆", "训练记忆与测试记忆", "正向记忆与反向记忆", "参数记忆与缓存记忆"],
+      "answer": 0,
+      "explain": "第 104 页图：Memory 上方分出 Short-term memory 与 Long-term memory。",
+      "difficulty": 1,
+      "tags": ["Agent", "记忆"]
+    },
+    {
+      "type": "single",
+      "stem": "在 Agent 架构图中，Calendar()、Calculator()、CodeInterpreter()、Search() 属于哪一部分？",
+      "options": ["规划（Planning）", "工具（Tools）", "记忆（Memory）", "损失函数"],
+      "answer": 1,
+      "explain": "第 104 页图：Tools 包括 Calendar()、Calculator()、CodeInterpreter()、Search() 等，Agent 通过工具与外部环境交互。",
+      "difficulty": 1,
+      "tags": ["Agent", "工具"]
+    },
+    {
+      "type": "single",
+      "stem": "RAG 的英文全称是？",
+      "options": ["Recurrent Attention Generation", "Retrieval-Augmented Generation", "Reinforcement Agent Guidance", "Random Access Gradients"],
+      "answer": 1,
+      "explain": "RAG = Retrieval-Augmented Generation，检索增强生成。",
+      "difficulty": 1,
+      "tags": ["RAG"]
+    },
+    {
+      "type": "single",
+      "stem": "RAG（检索增强生成）的基本做法是？",
+      "options": ["只用模型的参数记忆回答问题", "先根据问题检索相关文档片段，再把相关片段和问题一起组成提示词交给 LLM 生成回答", "重新训练一个大模型", "把问题翻译成英文再回答"],
+      "answer": 1,
+      "explain": "第 105 页 RAG 示例：问题 → 检索相关文档 → 把问题与相关片段组成提示词 → LLM 生成回答。",
+      "difficulty": 1,
+      "tags": ["RAG"]
+    },
+    {
+      "type": "single",
+      "stem": "RAG 中“知识库的构建”这一步通常包含哪些操作？",
+      "options": ["领域文档 → 分割 → 表征学习模型 → 文本表征", "问题 → 强化学习 → 奖励模型", "图像 → 卷积 → 池化", "语料 → 指令微调 → RLHF"],
+      "answer": 0,
+      "explain": "第 106 页：知识库的构建——领域文档、分割、表征学习模型、文本表征。把文档切成片段并编码成向量，建立索引。",
+      "difficulty": 1,
+      "tags": ["RAG", "知识库构建"]
+    },
+    {
+      "type": "single",
+      "stem": "RAG 在使用知识库时，靠什么从知识库中找到与问题相关的片段？",
+      "options": ["按文档创建时间排序取最新的", "把问题做表征，与知识库中的文本表征计算相似度进行检索", "随机抽取若干片段", "按文档字母顺序取前几条"],
+      "answer": 1,
+      "explain": "第 107 页：知识库的使用——基于相似度的检索。问题与文档片段都表示为向量，检索出最相似的片段。",
+      "difficulty": 1,
+      "tags": ["RAG", "相似度检索"]
+    },
+    {
+      "type": "single",
+      "stem": "RAG 主要能缓解大语言模型的哪类问题？",
+      "options": ["模型参数太多", "模型无法获取训练数据之外或较新的知识（知识过时、缺少领域知识），回答可能缺乏依据", "模型不能输出文本", "模型无法进行矩阵乘法"],
+      "answer": 1,
+      "explain": "RAG 把外部文档检索结果放进提示词，让模型依据检索到的资料回答，缓解参数记忆无法覆盖最新或领域知识的局限，也让回答更有依据。",
+      "difficulty": 2,
+      "tags": ["RAG", "作用"]
+    },
+    {
+      "type": "single",
+      "stem": "课件对“今天大多数人使用 AI 的方式”与“未来期待”的对比说明了什么？",
+      "options": ["大多数人今天给 AI 一个任务、拿一个回答；未来期待 AI Agent 能自主持续推进任务", "未来不再需要大模型", "AI 只能回答问题，永远不能行动", "Agent 与 LLM 毫无关系"],
+      "answer": 0,
+      "explain": "第 102–103 页：今天大多数人使用 AI 的方式是任务 → AI；未来期待是任务 → AI Agent（很长一段时间后）。Agent 能规划、调用工具、采取行动。",
+      "difficulty": 1,
+      "tags": ["Agent", "展望"]
+    },
+    {
+      "type": "single",
+      "stem": "下列关于 RAG 的说法，正确的是？",
+      "options": ["RAG 必须重新训练大模型参数才能使用外部知识", "RAG 在生成前先检索相关资料，把检索结果作为上下文提供给模型", "RAG 只适用于图像分类", "RAG 不需要知识库"],
+      "answer": 1,
+      "explain": "RAG 不改动模型参数（非微调），而是通过检索外部知识库、把相关片段放入提示词来增强生成。",
+      "difficulty": 1,
+      "tags": ["RAG"]
+    },
+    {
+      "type": "judge",
+      "stem": "RAG 通过检索外部知识来增强大模型的生成，通常不需要重新训练模型参数。",
+      "answer": true,
+      "explain": "RAG 是“检索 + 生成”：把检索到的文档片段作为提示词的一部分，让模型基于资料回答，不改模型参数。",
+      "difficulty": 1,
+      "tags": ["RAG"]
+    },
+    {
+      "type": "judge",
+      "stem": "在 Agent 架构中，LLM 可以调用搜索、计算器、代码解释器等外部工具。",
+      "answer": true,
+      "explain": "第 104 页图：Tools 包括 Calendar()、Calculator()、CodeInterpreter()、Search() 等，LLM 驱动的 Agent 可以调用它们。",
+      "difficulty": 1,
+      "tags": ["Agent"]
+    },
+    {
+      "type": "judge",
+      "stem": "RAG 中的检索是基于相似度，而不是随机抽取片段。",
+      "answer": true,
+      "explain": "第 107 页：知识库的使用——基于相似度的检索。",
+      "difficulty": 1,
+      "tags": ["RAG"]
+    },
+    {
+      "type": "judge",
+      "stem": "AI Agent 只能被动回答单个问题，不能规划多步任务。",
+      "answer": false,
+      "explain": "Agent 的 Planning 组件包括子目标分解、反思、自我批评、思维链等，可以围绕目标规划多步行动。",
+      "difficulty": 1,
+      "tags": ["Agent"]
+    },
+    {
+      "type": "fill",
+      "stem": "RAG 的中文全称是____。",
+      "answer": "检索增强生成",
+      "alts": ["检索增强生成", "检索增强生成RAG", "检索增强的生成", "检索增强式生成"],
+      "explain": "RAG = Retrieval-Augmented Generation，检索增强生成。",
+      "difficulty": 1,
+      "tags": ["RAG"]
+    },
+    {
+      "type": "fill",
+      "stem": "构建 RAG 知识库时，先对领域文档做____，再经表征学习模型得到文本表征。",
+      "answer": "分割",
+      "alts": ["分割", "切分", "分块", "切片", "split", "chunk", "chunking", "文本分割"],
+      "explain": "第 106 页：知识库的构建——领域文档、分割、表征学习模型、文本表征。",
+      "difficulty": 1,
+      "tags": ["RAG"]
+    },
+    {
+      "type": "fill",
+      "stem": "RAG 在使用知识库时，基于____从知识库中检索出相关片段。",
+      "answer": "相似度",
+      "alts": ["相似度", "相似度检索", "相似性", "similarity", "向量相似度"],
+      "explain": "第 107 页：知识库的使用——基于相似度的检索。",
+      "difficulty": 1,
+      "tags": ["RAG"]
+    },
+    {
+      "type": "fill",
+      "stem": "在 Agent 架构图中，Agent 通过____（如 Calendar、Calculator、CodeInterpreter、Search）与外部世界交互。",
+      "answer": "工具",
+      "alts": ["工具", "工具tools", "tools", "tools()", "工具调用", "外部工具"],
+      "explain": "Tools（工具）：Agent 可以调用的外部函数/服务。",
+      "difficulty": 1,
+      "tags": ["Agent"]
+    },
+    {
+      "type": "fill",
+      "stem": "Agent 的规划组件中，“把大目标拆成可执行的子任务”对应____分解。",
+      "answer": "子目标",
+      "alts": ["子目标", "子目标分解", "subgoal", "目标", "subgoal decomposition"],
+      "explain": "Subgoal decomposition：子目标分解，是 Planning 的一种方式。",
+      "difficulty": 1,
+      "tags": ["Agent", "规划"]
+    },
+    {
+      "type": "short",
+      "stem": "什么是 RAG？请说明知识库的构建和使用两个步骤，以及它如何缓解大模型的局限。",
+      "reference": "RAG（Retrieval-Augmented Generation，检索增强生成）：在生成回答之前，先从外部知识库检索相关资料，再把检索到的片段与用户问题一起组成提示词，交给 LLM 生成回答。\n① 知识库的构建：收集领域文档 → 把文档分割成片段 → 用表征学习模型把片段编码为文本表征（向量），建立索引。\n② 知识库的使用：把用户问题也做表征，与知识库中的向量基于相似度检索出相关片段，再和问题一起组成提示词，让 LLM 据此生成回答。\n作用：缓解模型只依赖参数中记忆的知识、无法获取最新或领域专有知识的问题，减少“不知道却编造”的情况，让回答有据可查，且不需要重新训练模型。",
+      "points": ["RAG = 检索增强生成", "构建：领域文档 → 分割 → 表征学习模型 → 文本表征", "使用：问题做表征，基于相似度检索相关片段", "相关片段 + 问题组成提示词交给 LLM", "缓解知识过时/缺少领域知识、提高回答依据", "不改变模型参数"],
+      "difficulty": 2,
+      "tags": ["综合", "RAG"]
+    },
+    {
+      "type": "short",
+      "stem": "课件中，大模型驱动的 AI Agent 由哪些部分组成？请结合架构图说明各部分的作用。",
+      "reference": "大模型驱动的智能体以 LLM 为核心（“大脑”），语言作为载体，承载思维、动作、感知、记忆等。架构图包括：\n① 记忆（Memory）：短期记忆（当前对话上下文）与长期记忆（长期保存的信息），为 Agent 提供历史信息。\n② 规划（Planning）：包括反思（Reflection）、自我批评（Self-critics）、思维链（Chain of thoughts）、子目标分解（Subgoal decomposition），用于把复杂目标拆解成多步计划。\n③ 工具（Tools）：日历 Calendar()、计算器 Calculator()、代码解释器 CodeInterpreter()、搜索 Search() 等外部工具，扩展模型能力。\n④ 行动（Action）：Agent 通过工具作用于外部环境，执行具体操作。\n与传统“一问一答”不同，Agent 可以围绕目标持续规划、行动、反思，逐步完成任务。",
+      "points": ["LLM 为核心、语言为载体", "Memory：短期/长期记忆", "Planning：反思、自我批评、思维链、子目标分解", "Tools：日历、计算器、代码解释器、搜索等", "Action：执行操作", "从单次问答到持续推进任务"],
+      "difficulty": 2,
+      "tags": ["综合", "Agent"]
+    }
+  ],
+  "flashcards": [
+    {"term": "AI Agent（大模型驱动的智能体）", "def": "以 LLM 为核心，语言作为载体承载思维、动作、感知、记忆。架构：Memory（短期/长期）、Planning（反思、自我批评、思维链、子目标分解）、Tools（日历、计算器、代码解释器、搜索…）、Action。"},
+    {"term": "RAG（检索增强生成）", "def": "Retrieval-Augmented Generation。检索相关文档片段，与问题一起组成提示词交给 LLM 生成。知识库构建：领域文档 → 分割 → 表征学习模型 → 文本表征。"},
+    {"term": "RAG 的知识库使用", "def": "把问题做表征，基于相似度从知识库中检索相关片段，再将问题与相关片段组成提示词，交给 LLM 生成回答。"}
+  ],
+  "pitfalls": [
+    "RAG 是“检索 + 生成”，不改模型参数；不要把 RAG 和微调混为一谈。",
+    "知识库构建四步：领域文档 → 分割 → 表征学习模型 → 文本表征；使用时是“基于相似度检索”。",
+    "Agent 的四个组件：Memory、Planning、Tools、Action，以 LLM 为核心。"
+  ]
+}

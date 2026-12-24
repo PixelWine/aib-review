@@ -1,0 +1,31 @@
+// Probe: list mobile interactive elements smaller than 36px, and check light-mode screenshots.
+import fs from "node:fs"; import path from "node:path"; import os from "node:os";
+const PORT = process.argv[2] || "9333"; const URL_ = process.argv[3] || "http://127.0.0.1:8777/";
+const OUT = process.env.AIB_SHOTS || path.join(os.tmpdir(), "aib-shots"); fs.mkdirSync(OUT, { recursive: true });
+const ver = await (await fetch("http://127.0.0.1:" + PORT + "/json/version")).json();
+const ws = new WebSocket(ver.webSocketDebuggerUrl); await new Promise((r, j) => { ws.onopen = r; ws.onerror = j; });
+let seq = 0; const pending = new Map();
+ws.onmessage = (m) => { const x = JSON.parse(m.data); if (x.id && pending.has(x.id)) { const p = pending.get(x.id); pending.delete(x.id); x.error ? p.reject(new Error(x.error.message)) : p.resolve(x.result); } };
+const send = (method, params = {}, sessionId) => new Promise((resolve, reject) => { const id = ++seq; pending.set(id, { resolve, reject }); ws.send(JSON.stringify({ id, method, params, sessionId })); });
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const { browserContextId } = await send("Target.createBrowserContext", {});
+const { targetId } = await send("Target.createTarget", { url: "about:blank", browserContextId });
+const { sessionId } = await send("Target.attachToTarget", { targetId, flatten: true });
+await send("Page.enable", {}, sessionId); await send("Runtime.enable", {}, sessionId);
+await send("Emulation.setDeviceMetricsOverride", { width: 390, height: 844, deviceScaleFactor: 2, mobile: true }, sessionId);
+const ev = async (expression) => { const r = await send("Runtime.evaluate", { expression, returnByValue: true, awaitPromise: true }, sessionId); if (r.exceptionDetails) throw new Error(JSON.stringify(r.exceptionDetails).slice(0, 400)); return r.result.value; };
+await send("Page.navigate", { url: URL_ }, sessionId); await sleep(900);
+console.log("small home targets:", JSON.stringify(await ev(`(() => [...document.querySelectorAll('button,a,input,.flash-card')].filter(e=>e.offsetParent!==null).map(e=>({t:e.className||e.id||e.tagName, txt:e.textContent.trim().slice(0,12), w:Math.round(e.getBoundingClientRect().width), h:Math.round(e.getBoundingClientRect().height)})).filter(x=>Math.min(x.w,x.h)<36))()`)));
+await ev(`document.querySelector('.topic').click()`); await sleep(300);
+console.log("small topic targets:", JSON.stringify(await ev(`(() => [...document.querySelectorAll('button,a,input')].filter(e=>e.offsetParent!==null).map(e=>({t:e.className||e.id||e.tagName, txt:e.textContent.trim().slice(0,12), w:Math.round(e.getBoundingClientRect().width), h:Math.round(e.getBoundingClientRect().height)})).filter(x=>Math.min(x.w,x.h)<36))()`)));
+// light mode screenshots
+await ev(`document.getElementById('btnTheme').click()`); await sleep(200);
+await ev(`document.querySelector('.brand').click()`); await sleep(200);
+const shot = async (name, full) => { const r = await send("Page.captureScreenshot", { format: "png", captureBeyondViewport: !!full }, sessionId); fs.writeFileSync(path.join(OUT, name + ".png"), Buffer.from(r.data, "base64")); console.log("shot", name); };
+await shot("p01-home-light-mobile", true);
+await ev(`document.querySelector('.topic').click()`); await sleep(250); await shot("p02-topic-light-mobile", true);
+await ev(`document.querySelector('[data-act="practice-topic"]').click()`); await sleep(250);
+await ev(`document.querySelectorAll('.opt')[1].click()`); await sleep(250); await shot("p03-practice-light-mobile", false);
+await ev(`document.querySelector('[data-act="quit"]').click()`); await sleep(150); await ev(`document.getElementById('btnBack').click()`); await sleep(150);
+await ev(`document.querySelector('[data-act="cheat"]').click()`); await sleep(250); await shot("p04-cheat-light-mobile", true);
+await send("Target.disposeBrowserContext", { browserContextId }); ws.close(); process.exit(0);

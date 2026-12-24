@@ -1,0 +1,264 @@
+{
+  "id": 5,
+  "title": "卷积神经网络 CNN",
+  "subtitle": "两个观察、两个简化：感受野、参数共享与池化",
+  "icon": "grid",
+  "slides": "pp. 34–52",
+  "keypoints": [
+    {"h": "为什么需要卷积", "d": "观察一：模式（如鸟喙）常常比整张图小得多，一个神经元不必看整张图 → 只需看局部感受野。观察二：相同模式可能出现在不同位置（不同区域都有“鸟喙”）→ 同一组权重可在不同位置共享（参数共享）。"},
+    {"h": "感受野 Receptive field", "d": "一个神经元所“看”到的输入局部区域。典型设置：卷积核 kernel size 如 3×3、stride 步长、padding 填充；感受野可以重叠，并可覆盖全部通道。每个感受野对应一组神经元（如 64 个），即多个 filter。"},
+    {"h": "参数共享 Parameter sharing", "d": "不同位置的感受野使用同一组 filter 权重，因此输出通道上的每个位置都是同一个模式检测器。大幅减少参数量，也让同一模式在不同位置都能被识别。"},
+    {"h": "池化 Pooling", "d": "在局部窗口内取最大值（Max pooling）或平均值（Mean pooling），进行降采样（downsampling）。作用：带来对小幅平移的局部稳定性（stability w.r.t. small translations）。"},
+    {"h": "CNN 小结", "d": "输入层 → 卷积层（卷积核提取局部特征）→ 池化层（降采样）→ 展平（Flatten）→ 送入全连接层。AlphaGo 第一层用 5×5 卷积；它并没有使用池化——池化并非 CNN 的必需组件。"},
+    {"h": "CNN 也用于围棋", "d": "19×19 棋盘可看作 19×19 的“图像”，落子位置是 19×19 个类别。全连接网络也能用，但 CNN 表现好得多：棋形（模式）比整盘小，且相同棋形会出现在不同区域。"}
+  ],
+  "questions": [
+    {
+      "type": "single",
+      "stem": "下列哪一项不是卷积神经网络（CNN）用于图像处理的主要动因？",
+      "options": ["图像中的模式常常比整张图小得多，不需要每个神经元都看整张图", "相同的模式可能出现在图像的不同位置，可以共享参数", "全连接网络处理图像时参数量大、计算量大且容易过拟合", "CNN 可以完全不使用任何参数"],
+      "answer": 3,
+      "explain": "CNN 仍然是带参数的网络，只是通过局部感受野和参数共享大幅减少了参数。前三个选项正是课件讲 CNN 的出发点。",
+      "difficulty": 1,
+      "tags": ["CNN动机"]
+    },
+    {
+      "type": "single",
+      "stem": "一个卷积层神经元只与输入图像的一个 3×3 局部区域相连。这个 3×3 的局部区域称为该神经元的？",
+      "options": ["感受野（Receptive field）", "学习率（Learning rate）", "损失函数（Loss）", "词嵌入（Word embedding）"],
+      "answer": 0,
+      "explain": "感受野（Receptive field）是一个神经元在输入上“看”到的局部区域。",
+      "difficulty": 1,
+      "tags": ["感受野"]
+    },
+    {
+      "type": "single",
+      "stem": "卷积核（filter）在图像上每次移动的步长，通常称为什么？",
+      "options": ["Padding", "Stride", "Bias", "Epoch"],
+      "answer": 1,
+      "explain": "Stride（步长）：卷积核移动的间隔；padding 是边缘填充；kernel size 是卷积核大小。",
+      "difficulty": 1,
+      "tags": ["步长", "卷积参数"]
+    },
+    {
+      "type": "single",
+      "stem": "在卷积层中，为了让感受野能够覆盖到图像边缘，常在图像四周补零，这一操作称为？",
+      "options": ["Pooling", "Padding", "Flattening", "Dropout"],
+      "answer": 1,
+      "explain": "padding（填充）：在图像边缘补零（或其他值），使边缘像素也能被卷积核充分覆盖。",
+      "difficulty": 1,
+      "tags": ["padding"]
+    },
+    {
+      "type": "single",
+      "stem": "卷积神经网络中的“参数共享”指的是？",
+      "options": ["所有卷积层共用同一个损失函数", "同一组卷积核权重在不同位置的感受野上重复使用", "所有神经元使用同一个偏置为零", "训练集和测试集共享参数"],
+      "answer": 1,
+      "explain": "参数共享：在不同感受野上使用同一组 filter 权重。一个 filter 就相当于一个模式检测器，它在图像每个位置寻找同一种模式。",
+      "difficulty": 1,
+      "tags": ["参数共享"]
+    },
+    {
+      "type": "single",
+      "stem": "参数共享带来的主要好处是？",
+      "options": ["使网络不再需要激活函数", "大幅减少参数量，同时让同一模式无论出现在图像哪里都能被识别", "完全消除过拟合", "把图像变大"],
+      "answer": 1,
+      "explain": "同一个 filter 在不同位置复用：参数量大幅减少，并且“模式出现在不同位置”时都能检测到，这正是观察二所要求的。",
+      "difficulty": 1,
+      "tags": ["参数共享"]
+    },
+    {
+      "type": "single",
+      "stem": "池化层（Pooling）最常见的两种操作是？",
+      "options": ["Max pooling 和 Mean pooling", "Sigmoid 和 ReLU", "Padding 和 Stride", "Attention 和 Softmax"],
+      "answer": 0,
+      "explain": "最大池化（Max pooling）取窗口内的最大值，平均池化（Mean pooling）取窗口内的平均值。",
+      "difficulty": 1,
+      "tags": ["池化"]
+    },
+    {
+      "type": "single",
+      "stem": "池化层的主要作用是？",
+      "options": ["增加图像的分辨率", "降采样，并带来对小幅平移的局部稳定性", "为每个像素单独分配一个权重", "生成词向量"],
+      "answer": 1,
+      "explain": "池化是降采样（downsampling）；课件第 48 页：为什么需要池化？局部稳定性（对小幅平移的稳定性）。",
+      "difficulty": 1,
+      "tags": ["池化"]
+    },
+    {
+      "type": "single",
+      "stem": "对一个 4×4 矩阵按 2×2 窗口、步长 2 做最大池化，若左上角 2×2 窗口为 [[7,3],[8,7]]，则左上角输出为？",
+      "options": ["7", "8", "25/4", "3"],
+      "answer": 1,
+      "explain": "最大池化取窗口内最大值，max(7, 3, 8, 7) = 8。若为平均池化才是 (7+3+8+7)/4 = 6.25。",
+      "difficulty": 1,
+      "tags": ["最大池化", "计算"]
+    },
+    {
+      "type": "single",
+      "stem": "对输入矩阵 [[7,3,5,2],[8,7,1,6],[4,9,3,9],[0,8,4,5]] 做 2×2、步长 2 的最大池化，输出矩阵是？",
+      "options": ["[[7,6],[9,9]]", "[[8,6],[9,9]]", "[[8,5],[8,9]]", "[[7,5],[9,4]]"],
+      "answer": 1,
+      "explain": "四个 2×2 窗口的最大值：max(7,3,8,7)=8；max(5,2,1,6)=6；max(4,9,0,8)=9；max(3,9,4,5)=9。这是课件第 47 页的原图。",
+      "difficulty": 2,
+      "tags": ["最大池化", "计算"]
+    },
+    {
+      "type": "single",
+      "stem": "卷积神经网络中，把卷积/池化后得到的多维特征图变成一维向量、以便送入全连接层的操作叫？",
+      "options": ["Flatten（展平）", "Pooling（池化）", "Padding（填充）", "Embedding（嵌入）"],
+      "answer": 0,
+      "explain": "课件 CNN 小结图：Input → Convolution → Pooling → Flatten → 全连接网络输入。Flatten 把特征图拉成一维向量。",
+      "difficulty": 1,
+      "tags": ["CNN结构"]
+    },
+    {
+      "type": "single",
+      "stem": "关于 AlphaGo 与 CNN，下列说法符合课件的是？",
+      "options": ["AlphaGo 完全不能用 CNN，只能用全连接网络", "AlphaGo 第一层使用 5×5 卷积，且没有使用池化", "AlphaGo 必须使用池化", "AlphaGo 把棋盘看成一维向量，不使用卷积"],
+      "answer": 1,
+      "explain": "课件第 51–52 页：AlphaGo 第一层用 5×5；第 52 页“AlphaGo does not use Pooling”。这说明池化并非 CNN 的必需组件。",
+      "difficulty": 2,
+      "tags": ["AlphaGo", "池化"]
+    },
+    {
+      "type": "single",
+      "stem": "为什么 CNN 在围棋落子预测上比普通全连接网络表现好得多？",
+      "options": ["因为棋盘的输入维度比图像小很多", "因为一些棋形比整盘棋小得多（局部感受野），且相同棋形会出现在不同区域（参数共享）", "因为围棋不需要输出概率", "因为 CNN 不需要训练"],
+      "answer": 1,
+      "explain": "课件把 CNN 用于图像的两个观察迁移到围棋：模式（棋形）比整盘小；同一模式出现在不同位置。这正是卷积的两个简化。",
+      "difficulty": 2,
+      "tags": ["AlphaGo", "CNN动机"]
+    },
+    {
+      "type": "single",
+      "stem": "关于池化的“局部稳定性”，下列理解正确的是？",
+      "options": ["池化后模型对输入的小幅平移不那么敏感，同一模式稍微移动位置仍能得到相近的响应", "池化会让模型完全不受任何图像变化影响", "池化会增大特征图尺寸", "池化需要学习额外的权重参数"],
+      "answer": 0,
+      "explain": "课件第 48 页：Pooling across spatial locations achieves stability w.r.t. small translations。最大池化在窗口内取最大，模式在小范围内移动不会改变输出。",
+      "difficulty": 2,
+      "tags": ["池化", "局部稳定性"]
+    },
+    {
+      "type": "single",
+      "stem": "卷积层中，一个感受野通常对应一组神经元（例如 64 个），这组神经元的不同之处主要在于？",
+      "options": ["它们使用不同的 filter（卷积核），每个 filter 检测一种模式", "它们完全不共享输入", "它们都使用相同的 filter 和相同的偏置", "它们位于不同的图像上"],
+      "answer": 0,
+      "explain": "课件：每个感受野有一组神经元（如 64 个），每个感受野有相同的一组参数（filter 1、filter 2…），即不同 filter 提取不同特征，同一 filter 在不同位置共享。",
+      "difficulty": 2,
+      "tags": ["filter", "CNN结构"]
+    },
+    {
+      "type": "judge",
+      "stem": "卷积神经网络通过局部感受野和参数共享，大幅减少了参数数量。",
+      "answer": true,
+      "explain": "每个神经元只看局部区域（感受野），同一组权重在不同位置复用（参数共享），参数量因此远小于全连接。",
+      "difficulty": 1,
+      "tags": ["CNN"]
+    },
+    {
+      "type": "judge",
+      "stem": "池化层中含有需要训练学习的权重参数。",
+      "answer": false,
+      "explain": "池化只是在局部窗口内取最大值或平均值，是一种固定的降采样操作，没有需要学习的参数。",
+      "difficulty": 1,
+      "tags": ["池化"]
+    },
+    {
+      "type": "judge",
+      "stem": "任何卷积神经网络都必须包含池化层。",
+      "answer": false,
+      "explain": "池化不是必需的。课件特别指出 AlphaGo 就没有使用池化。",
+      "difficulty": 1,
+      "tags": ["池化"]
+    },
+    {
+      "type": "judge",
+      "stem": "同一组卷积核权重可以在图像的不同位置上重复使用。",
+      "answer": true,
+      "explain": "这就是参数共享（parameter sharing）：一个 filter 在不同感受野上检测同一种模式。",
+      "difficulty": 1,
+      "tags": ["参数共享"]
+    },
+    {
+      "type": "judge",
+      "stem": "卷积层的每个神经元必须“看到”整张图像才能识别其中的局部模式。",
+      "answer": false,
+      "explain": "观察一：模式常常比整张图小得多，一个神经元不必看整张图，只需要看局部感受野。",
+      "difficulty": 1,
+      "tags": ["感受野"]
+    },
+    {
+      "type": "fill",
+      "stem": "卷积层中，一个神经元所对应的输入局部区域称为它的____。",
+      "answer": "感受野",
+      "alts": ["感受野receptivefield", "receptivefield", "receptive field", "局部感受野", "视野"],
+      "explain": "Receptive field：神经元“看”到的输入局部区域。",
+      "difficulty": 1,
+      "tags": ["感受野"]
+    },
+    {
+      "type": "fill",
+      "stem": "同一组卷积核权重在不同位置重复使用，这一特性称为参数____。",
+      "answer": "共享",
+      "alts": ["共享parameter", "共享机制", "sharing", "parameter sharing", "参数共享", "权值共享"],
+      "explain": "参数共享（parameter sharing）：不同感受野共用同一组 filter 权重。",
+      "difficulty": 1,
+      "tags": ["参数共享"]
+    },
+    {
+      "type": "fill",
+      "stem": "池化中最常用的两种操作是最大池化和____池化。",
+      "answer": "平均",
+      "alts": ["均值", "mean", "average", "avg", "平均池化"],
+      "explain": "Max pooling 取窗口内最大值；Mean pooling 取窗口内平均值。",
+      "difficulty": 1,
+      "tags": ["池化"]
+    },
+    {
+      "type": "fill",
+      "stem": "卷积核每次移动的步长英文叫____。",
+      "answer": "stride",
+      "alts": ["步长", "步幅", "stride步长"],
+      "explain": "stride 步长；kernel size 卷积核大小；padding 填充。",
+      "difficulty": 1,
+      "tags": ["步长"]
+    },
+    {
+      "type": "fill",
+      "stem": "对 [[7,3,5,2],[8,7,1,6],[4,9,3,9],[0,8,4,5]] 做 2×2、步长 2 的平均池化，右下角输出为____。",
+      "answer": "5.25",
+      "alts": ["5.25", "21/4", "5.3", "5.2"],
+      "explain": "右下角 2×2 窗口为 [[3,9],[4,5]]，平均 (3+9+4+5)/4 = 21/4 = 5.25。",
+      "difficulty": 2,
+      "tags": ["平均池化", "计算"]
+    },
+    {
+      "type": "short",
+      "stem": "为什么卷积神经网络适合处理图像？请结合课件中的“两个观察、两个简化”说明感受野、参数共享分别解决了什么问题。",
+      "reference": "观察一：图像中的一些模式（如鸟喙）比整张图小得多，神经元不必看整张图。\n→ 简化一：局部感受野（Receptive field）。每个神经元只连接输入的一个局部窗口，大幅减少连接数。\n观察二：相同的模式会出现在图像的不同区域，每个区域都需要同样的检测器。\n→ 简化二：参数共享（Parameter sharing）。不同位置的感受野共用同一组 filter 权重，一个 filter 就是一个模式检测器，在所有位置复用。\n结果：参数量大幅减少，计算量降低、更不易过拟合，同时仍能在不同位置识别相同模式。另外池化（降采样）提供对小幅平移的局部稳定性。",
+      "points": ["观察一：模式比整张小", "简化一：局部感受野，减少连接", "观察二：相同模式出现在不同位置", "简化二：参数共享，同一 filter 多处复用", "效果：减少参数 / 计算量 / 更不易过拟合", "池化：降采样、局部稳定性"],
+      "difficulty": 2,
+      "tags": ["综合", "CNN动机"]
+    },
+    {
+      "type": "short",
+      "stem": "什么是池化？请说明最大池化与平均池化的区别、池化的作用，并举一个 2×2 最大池化的例子。",
+      "reference": "池化（Pooling）：在局部窗口内对特征值做聚合，是一种降采样（downsampling）操作，没有可学习参数。\n最大池化：取窗口内最大值，如对 [[7,3],[8,7]] 做 2×2 最大池化得 8。\n平均池化：取窗口内平均值，同一窗口得 (7+3+8+7)/4 = 6.25。\n作用：① 降采样，减小特征图尺寸、减少后续计算量；② 带来对小幅平移的局部稳定性（stability w.r.t. small translations）。\n补充：池化不是必需的，例如 AlphaGo 就没有使用池化。",
+      "points": ["池化 = 局部聚合/降采样", "最大池化取最大值（8）", "平均池化取平均值（6.25）", "作用：降采样 + 局部稳定性（小幅平移）", "无学习参数 / 并非必需"],
+      "difficulty": 2,
+      "tags": ["综合", "池化"]
+    }
+  ],
+  "flashcards": [
+    {"term": "感受野 Receptive field", "def": "神经元在输入上“看”到的局部区域。模式常比整张图小，所以一个神经元不必看整张图；典型卷积核 3×3，可重叠、可覆盖全部通道。"},
+    {"term": "参数共享 Parameter sharing", "def": "不同位置感受野共用同一组 filter 权重：一个 filter 就是一种模式检测器，同一模式出现在不同位置都能被识别，同时大幅减少参数量。"},
+    {"term": "池化 Pooling", "def": "对局部窗口取 max（最大池化）或 mean（平均池化），降采样，带来对小幅平移的局部稳定性；没有可学习参数，也不是必需的（AlphaGo 不用池化）。"},
+    {"term": "CNN 的典型结构", "def": "输入 → 卷积层（提取局部特征）→ 池化层（降采样）→ Flatten 展平 → 全连接层输出。AlphaGo 第一层用 5×5 卷积。"}
+  ],
+  "pitfalls": [
+    "局部感受野解决的是“模式比整张小”，参数共享解决的是“相同模式出现在不同位置”，不要把两个观察和两个简化配错。",
+    "最大池化 2×2 示例：左上角 [[7,3],[8,7]] → 8；平均池化才是 6.25。",
+    "池化无参数、不是必需组件（AlphaGo 未用池化）。"
+  ]
+}

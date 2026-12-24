@@ -1,0 +1,265 @@
+{
+  "id": 6,
+  "title": "自然语言处理与词向量",
+  "subtitle": "文本 → 向量：分词、分布式编码、Word Embedding、RNN 与 Self-attention",
+  "icon": "text",
+  "slides": "pp. 53–75",
+  "keypoints": [
+    {"h": "NLP 的三件事", "d": "面向自然语言处理的深度学习关注：① 文本表征方法；② 网络结构设计；③ 自监督学习。文本先要向量化，才能送入神经网络；输出可以是分类的 0/1，也可以是生成的文本。"},
+    {"h": "分词粒度", "d": "词级分词语义明确、保留上下文，但词表巨大、有 OOV 问题（可用 <UNK> 兜底），也无法捕捉词形/词缀关系。字符级分词通用、无 OOV，但语义不明确、序列变长处理效率低。"},
+    {"h": "分布式编码与 Word Embedding", "d": "One-hot 编码是可解释的符号表示，但维度高、任意两词距离相同；分布式编码用实值向量表示词。Word Embedding 由模型从大量无标注文档中自学：一个词由它的上下文决定（You shall know a word by the company it keeps）。"},
+    {"h": "Prediction-based 训练", "d": "用前一个词 wi−1 预测下一个词 wi，最小化交叉熵；取第一层隐层输出 z 作为词向量 V(w)。例如“北京/伦敦 举办过夏季奥运会”让北京和伦敦的向量相近。"},
+    {"h": "RNN 与 LSTM", "d": "循环神经网络处理序列：每个时间步使用同一个模型（参数共享）；用前一步的隐状态携带记忆。LSTM 把普通神经元替换为 LSTM 单元，缓解长程依赖问题。"},
+    {"h": "Self-attention / Transformer", "d": "《Attention is all you need》提出用 Self-attention 替代循环结构，可以建模序列中任意两个位置之间的关联；课件备注指出它相对卷积具有全局感受野。"}
+  ],
+  "questions": [
+    {
+      "type": "single",
+      "stem": "为什么文本不能直接送入神经网络？",
+      "options": ["神经网络只能处理图像", "文本是符号，需要先做文本表征（向量化），把词/字符变成数值向量", "文本太短", "神经网络不能做分类"],
+      "answer": 1,
+      "explain": "课件第 53–54 页：需要先做文本表征（Text Representation），把“我喜欢这部电影”这样的文本向量化，才能输入神经网络。",
+      "difficulty": 1,
+      "tags": ["文本表征"]
+    },
+    {
+      "type": "single",
+      "stem": "关于词级分词（Word-Level Tokenization）的局限性，下列说法错误的是？",
+      "options": ["词表可能很大，包含很多不常见的词，增加存储和训练成本", "存在 OOV（词表之外）问题", "无法很好地捕捉词形、词缀关系，如 love 和 loves 会被当成两个词", "它完全不会出现词表之外的词"],
+      "answer": 3,
+      "explain": "词级分词只能使用词表中的词，词表之外的词就是 OOV 问题，常映射为 <UNK>。A、B、C 都是课件的局限性。",
+      "difficulty": 1,
+      "tags": ["词级分词", "OOV"]
+    },
+    {
+      "type": "single",
+      "stem": "词级分词遇到词表之外的词时，常用的兜底 token 是？",
+      "options": ["<PAD>", "<UNK>", "<EOS>", "<MASK>"],
+      "answer": 1,
+      "explain": "课件：<UNK> = Unknown，所有不在 Vocabulary 中的词都映射到这个 Token。",
+      "difficulty": 1,
+      "tags": ["OOV", "UNK"]
+    },
+    {
+      "type": "single",
+      "stem": "下列哪一项是字符级分词（Character-Level Tokenizer）的优点？",
+      "options": ["语义信息非常明确", "处理效率很高", "统一处理方式，适用于不同语言，并能解决 OOV 问题", "可以直接得到句子的词向量"],
+      "answer": 2,
+      "explain": "字符级分词通用（无需针对每种语言设计分词规则），能处理任意字符，因此可解决 OOV；缺点是语义不明确、序列变长、处理效率低。",
+      "difficulty": 1,
+      "tags": ["字符级分词"]
+    },
+    {
+      "type": "single",
+      "stem": "“我喜欢看电影和读书。”若按字符级分词，结果应是？",
+      "options": ["我 | 喜欢 | 看 | 电影 | 和 | 读书", "我 | 喜 | 欢 | 看 | 电 | 影 | 和 | 读 | 书 | 。", "我喜欢看电影和读书", "I | like | watching | movies"],
+      "answer": 1,
+      "explain": "字符级分词把每个字单独切成一个 token；第一个选项是词级分词的结果。",
+      "difficulty": 1,
+      "tags": ["字符级分词"]
+    },
+    {
+      "type": "single",
+      "stem": "One-hot（1-of-N）编码的缺点主要是？",
+      "options": ["向量维度过高、稀疏，而且任意两个词之间的向量距离都相同，无法表达词义相近程度", "向量太长导致无法计算", "它不能被神经网络接收", "它只能表示数字"],
+      "answer": 0,
+      "explain": "One-hot 每个词是一个独热向量，维数等于词表大小，向量中只有一个 1；任何两个不同词的向量“距离”都一样，不能表达 dog 与 cat 比 dog 与 flower 更相近。",
+      "difficulty": 2,
+      "tags": ["One-hot", "分布式编码"]
+    },
+    {
+      "type": "single",
+      "stem": "Word Embedding（词嵌入）的核心思想是？",
+      "options": ["每个词用词表大小的独热向量表示", "把词映射成低维实值向量，由上下文学习词义——“A word can be understood by its context”", "每个词用它的字母个数表示", "只用人工词典给每个词写一段解释"],
+      "answer": 1,
+      "explain": "Word Embedding：机器从大量文档中无监督地学习词义，一个词的意义由它的上下文决定（You shall know a word by the company it keeps）。",
+      "difficulty": 1,
+      "tags": ["Word Embedding"]
+    },
+    {
+      "type": "single",
+      "stem": "在 prediction-based 的词向量训练中，词向量通常取自哪里？",
+      "options": ["输入层的 one-hot 编码", "神经网络第一层（隐层）的输出 z", "输出层对下一个词的概率分布", "损失函数的数值"],
+      "answer": 1,
+      "explain": "课件第 65 页：用 wi−1 预测 wi，训练后取第一层隐层输出 z1, z2… 作为词 w 的向量 V(w)。",
+      "difficulty": 2,
+      "tags": ["Word Embedding", "Prediction-based"]
+    },
+    {
+      "type": "single",
+      "stem": "在“用前一个词预测下一个词”的 prediction-based 训练中，模型的目标是？",
+      "options": ["最小化交叉熵，使真实下一个词的概率尽量大", "最大化词表大小", "让所有词的向量完全相同", "让损失尽可能大"],
+      "answer": 0,
+      "explain": "课件第 64 页：Neural Network 输出每个词作为下一个词的概率，Minimizing cross entropy。第 66 页：“举办过夏季奥运会” should have large probability。",
+      "difficulty": 2,
+      "tags": ["Prediction-based", "交叉熵"]
+    },
+    {
+      "type": "single",
+      "stem": "“北京 举办过夏季奥运会”与“伦敦 举办过夏季奥运会”两句在训练语料中反复出现，会带来什么效果？",
+      "options": ["北京和伦敦的词向量会变得相近，因为它们有相似的上下文", "北京和伦敦的词向量会完全正交", "所有城市的词向量都会变成 one-hot", "模型无法学到任何词义"],
+      "answer": 0,
+      "explain": "同一个上下文“举办过夏季奥运会”既可能跟在“北京”后面，也可能跟在“伦敦”后面，因此模型会学到北京和伦敦的表示相近。这就是“由它的同伴认识一个词”。",
+      "difficulty": 2,
+      "tags": ["Word Embedding", "上下文"]
+    },
+    {
+      "type": "single",
+      "stem": "关于循环神经网络（RNN），下列说法正确的是？",
+      "options": ["每个时间步都使用一套完全不同的参数", "每个时间步使用同一个模型（参数共享），隐状态在各时间步之间传递", "它不能处理变长序列", "它只能用于图像分类"],
+      "answer": 1,
+      "explain": "课件第 70 页：RNN 在每个时间步使用同一个模型。隐状态 h 从上一个时间步传到下一个时间步，把历史信息带下去。",
+      "difficulty": 1,
+      "tags": ["RNN"]
+    },
+    {
+      "type": "single",
+      "stem": "RNN 中的 LSTM 是为了解决什么问题而提出的？",
+      "options": ["图像分辨率太低", "普通 RNN 难以处理长程依赖（记忆随时间衰减/梯度问题）", "词表太大", "卷积核太小"],
+      "answer": 1,
+      "explain": "课件第 72 页：把普通网络中的神经元替换为 LSTM，可以让序列模型记住更长时间步之前的信息，缓解长程依赖问题。",
+      "difficulty": 1,
+      "tags": ["LSTM", "长程依赖"]
+    },
+    {
+      "type": "single",
+      "stem": "论文《Attention is all you need》提出的核心架构是？",
+      "options": ["卷积神经网络 CNN", "循环神经网络 RNN", "Transformer（以 Self-attention 为核心）", "感知机"],
+      "answer": 2,
+      "explain": "第 74 页引用 Vaswani et al., 2017：Attention is all you need，提出 Transformer，用 Self-attention 结构替代循环/卷积结构。",
+      "difficulty": 1,
+      "tags": ["Transformer", "Self-attention"]
+    },
+    {
+      "type": "single",
+      "stem": "Self-attention 与卷积相比，课件备注提到的特点是？",
+      "options": ["它只能看到相邻的两个位置", "每个位置都可以关注序列中的任意位置，具有全局感受野", "它不能并行计算", "它不需要输入向量"],
+      "answer": 1,
+      "explain": "课件第 75 页备注：Relation between attention and CNN——Global receptive field (compared to convolutional architectures)。Self-attention 让任意两个位置直接建立关联。",
+      "difficulty": 2,
+      "tags": ["Self-attention", "感受野"]
+    },
+    {
+      "type": "single",
+      "stem": "“分布式编码（Distributed Coding）”与符号式的 one-hot 相比，主要区别是？",
+      "options": ["分布式编码用实值向量表示，词义分布在多个维度的取值上，而不是只有一位为 1", "分布式编码的向量维度一定等于词表大小", "分布式编码不可解释，所以没有用", "分布式编码不能进行数学运算"],
+      "answer": 0,
+      "explain": "课件第 58–59 页：符号的 one-hot 表示可解释；分布式的实值向量表示不可直接解释，但每个维度都参与表示含义，更容易进行数学运算（如“红 + 苹果”）。",
+      "difficulty": 2,
+      "tags": ["分布式编码"]
+    },
+    {
+      "type": "judge",
+      "stem": "字符级分词可以解决 OOV 问题，因为任何字符都可以被处理。",
+      "answer": true,
+      "explain": "字符级分词不需要维护词表，可以处理新词、专有名词，因此能缓解 OOV；代价是语义不明确、序列更长、效率更低。",
+      "difficulty": 1,
+      "tags": ["字符级分词"]
+    },
+    {
+      "type": "judge",
+      "stem": "Word Embedding 需要人工给每个词标注词义。",
+      "answer": false,
+      "explain": "Word Embedding 是从大量无标注文档中自监督地学习的（Machine learns the meaning of words from reading a lot of documents without supervision）。",
+      "difficulty": 1,
+      "tags": ["Word Embedding"]
+    },
+    {
+      "type": "judge",
+      "stem": "RNN 在不同时间步使用相同的模型和参数。",
+      "answer": true,
+      "explain": "课件：RNN 在每个时间步使用同一个模型；展开后时间步之间共享参数。",
+      "difficulty": 1,
+      "tags": ["RNN"]
+    },
+    {
+      "type": "judge",
+      "stem": "Self-attention 允许序列中的每个位置直接关注其他任意位置，相比卷积具有全局感受野。",
+      "answer": true,
+      "explain": "课件第 75 页备注提到 attention 与 CNN 的关系：全局感受野。",
+      "difficulty": 1,
+      "tags": ["Self-attention"]
+    },
+    {
+      "type": "judge",
+      "stem": "One-hot 编码能表达“狗和猫比狗和花更相似”这样的语义关系。",
+      "answer": false,
+      "explain": "One-hot 中任意两个不同词的向量距离相同，无法表达词义相近程度；这正是 Word Embedding 要解决的问题。",
+      "difficulty": 1,
+      "tags": ["One-hot"]
+    },
+    {
+      "type": "fill",
+      "stem": "把文本切分成一个个基本单元（词或字符）的过程叫____。",
+      "answer": "分词",
+      "alts": ["分词tokenization", "tokenization", "tokenisation", "tokenize", "分词tokenize", "切词"],
+      "explain": "分词（Tokenization），切出的单元叫 Token（词元）。",
+      "difficulty": 1,
+      "tags": ["分词"]
+    },
+    {
+      "type": "fill",
+      "stem": "词级分词中，词表之外的词（Out-of-Vocabulary）英文缩写为____。",
+      "answer": "OOV",
+      "alts": ["oov", "OOV问题", "未登录词", "词表外词", "out-of-vocabulary", "out of vocabulary"],
+      "explain": "OOV = Out-of-Vocabulary。词级分词的词表无法覆盖所有词，常把 OOV 词映射为 <UNK>。",
+      "difficulty": 1,
+      "tags": ["OOV"]
+    },
+    {
+      "type": "fill",
+      "stem": "用前一个词预测下一个词来学习词向量的方法属于____-based 方法。",
+      "answer": "prediction",
+      "alts": ["prediction-based", "prediction based", "预测", "预测式", "基于预测"],
+      "explain": "Prediction-based：训练神经网络用前文预测下一个词，最小化交叉熵，取隐层输出作为词向量。",
+      "difficulty": 1,
+      "tags": ["Word Embedding"]
+    },
+    {
+      "type": "fill",
+      "stem": "RNN 把普通网络中的神经元替换为____，以缓解长程依赖问题。",
+      "answer": "LSTM",
+      "alts": ["lstm", "LSTM单元", "长短期记忆网络", "长短期记忆", "LSTM神经元"],
+      "explain": "课件第 72 页：Simply replace the neurons with LSTM。",
+      "difficulty": 1,
+      "tags": ["LSTM"]
+    },
+    {
+      "type": "fill",
+      "stem": "《Attention is all you need》提出的模型架构叫____。",
+      "answer": "Transformer",
+      "alts": ["transformer", "变换器", "转换器"],
+      "explain": "Transformer 以 Self-attention 为核心，是《Attention is all you need》（2017）提出的架构。",
+      "difficulty": 1,
+      "tags": ["Transformer"]
+    },
+    {
+      "type": "short",
+      "stem": "比较词级分词与字符级分词的优缺点。",
+      "reference": "词级（Word-Level）分词：\n优点：以词为单位，语义明确，能保留词语之间的关联和上下文信息。\n缺点：词表可能非常大（含大量不常见词，增加存储和训练成本）；存在 OOV 问题（词表外的词只能映射为 <UNK>）；难以捕捉词形、词缀关系（love 和 loves 是两个不同的词）。\n字符级（Character-Level）分词：\n优点：统一处理方式，适用于不同语言，无需针对每种语言设计规则；能处理任意字符，解决 OOV 问题。\n缺点：语义信息不明确；文本被拆成字符，序列变长，处理效率低、计算成本高。",
+      "points": ["词级优点：语义明确、保留上下文", "词级缺点：词表大、OOV、词形/词缀关系弱", "字符级优点：通用、无 OOV", "字符级缺点：语义弱、序列长、效率低"],
+      "difficulty": 2,
+      "tags": ["综合", "分词"]
+    },
+    {
+      "type": "short",
+      "stem": "什么是 Word Embedding？请说明 one-hot 编码的局限，以及 prediction-based 方法如何训练词向量。",
+      "reference": "Word Embedding（词嵌入）：把词映射为低维实值向量，让语义相近的词在向量空间中距离相近。它从大量无标注文档中自监督地学习：一个词的意义由它的上下文决定（A word can be understood by its context）。\nOne-hot 的局限：每个词是词表大小维度的独热向量，维度高、稀疏；任意两个不同词的向量距离相同，无法表达词义相似性。\nPrediction-based 训练：输入前一个词 wi−1 的 one-hot 编码，经神经网络输出词表上每个词作为下一个词 wi 的概率分布；用真实的下一个词作监督，最小化交叉熵损失；训练完成后取第一层隐层的输出 z 作为该词的向量 V(w)。出现在相似上下文中的词（如“北京”和“伦敦”都后接“举办过夏季奥运会”）会得到相近的向量。",
+      "points": ["词嵌入 = 低维实值向量、语义相近距离近", "由上下文自监督学习", "one-hot：维度高/稀疏、无法表达相似度", "用 wi−1 预测 wi", "最小化交叉熵", "取隐层输出作为词向量", "相似上下文 → 相似向量"],
+      "difficulty": 2,
+      "tags": ["综合", "Word Embedding"]
+    }
+  ],
+  "flashcards": [
+    {"term": "分词（Tokenization）", "def": "把文本切成 token。词级：语义明确、保留上下文，但词表大、OOV、词形弱；字符级：通用、无 OOV，但语义弱、效率低。"},
+    {"term": "Word Embedding", "def": "把词映射为低维实值向量，由上下文自监督学习：“You shall know a word by the company it keeps.” 北京/伦敦因共享上下文而向量相近。"},
+    {"term": "Prediction-based 词向量", "def": "用前一个词 wi−1 预测下一个词 wi，最小化交叉熵；取第一层隐层输出 z 作为词向量 V(w)。"},
+    {"term": "RNN 与 LSTM", "def": "RNN 每个时间步用同一个模型（参数共享），隐状态携带记忆；把神经元换成 LSTM 可缓解长程依赖。"},
+    {"term": "Self-attention / Transformer", "def": "《Attention is all you need》(2017)。每个位置可以直接关注任意其他位置，具有全局感受野（相比 CNN），可并行。"}
+  ],
+  "pitfalls": [
+    "词级分词语义明确但有 OOV；字符级分词无 OOV 但语义弱、效率低——两者优缺点正好相反。",
+    "Word Embedding 不是人工标注的；它通过上下文自监督学习得到。词向量取自第一层隐层输出 z，而不是输出层的 softmax 概率。",
+    "RNN 是“每个时间步用同一个模型”（参数共享），不是每个时间步一套新参数。"
+  ]
+}
