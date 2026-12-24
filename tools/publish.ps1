@@ -37,9 +37,13 @@ $pushUrl = "https://${user}:${token}@github.com/PixelWine/aib-review.git"
 $pushed = $false
 for ($i = 1; $i -le 5 -and -not $pushed; $i++) {
   Write-Output "push attempt $i"
+  # git writes progress to stderr; capture it without letting $ErrorActionPreference treat it as a failure.
+  $prevPref = $ErrorActionPreference
+  $ErrorActionPreference = 'Continue'
   $out = git -C $repo -c http.sslBackend=openssl -c http.proxy=http://127.0.0.1:7890 push $pushUrl main:main 2>&1
   $code = $LASTEXITCODE
-  $out | ForEach-Object { "$_" } | Where-Object { $_ -notmatch 'github\.com|token|@' } | Select-Object -First 4 | ForEach-Object { "  $_" }
+  $ErrorActionPreference = $prevPref
+  if ($code -ne 0) { $out | ForEach-Object { "$_" } | Where-Object { $_ -notmatch 'github\.com|token|@' } | Select-Object -First 4 | ForEach-Object { "  $_" } }
   if ($code -eq 0) { $pushed = $true } else { Start-Sleep -Seconds 3 }
 }
 if (-not $pushed) { Write-Output 'PUSH FAILED'; exit 1 }
